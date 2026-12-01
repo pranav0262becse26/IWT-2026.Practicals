@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=cc , initial-scale=1.0">
+    <title>Document</title>
+    <style>
+#id1{color: red;}
+.class1{color: green;}
+.class2{color: red;}
+.class2{color: green;}
+#p1{color: orange;}
+.classp2{color: crimson;}
+div ~ p{color: red;}
+span{background-color:rgb rgb(8, 251, 8)}
+    </style>
+</head>
+<body>
+    <h1 id="id1" class="class1" style="color:  blue;">Heading1</h1>
+    <h2 class="class2">Heading 2</h2>
+    <p style="color: yellow;" id="p1"> paragraph 1</p>
+    <p style="color: beige;" class="classp2"> paragraph 2</p>
+    <!--Combinators descendant ( ) child (>) adjacent sibling (+) general sibling (~)-->
+    <div>
+        <p>paragraph 3</p>
+        <p>paragraph 4</p>
+        <p>paragraph 5</p>
+        <section>
+            <p>paragraph 6</p>
+        </section>
+        <p>paragraph 7</p>
+    </div>
+    <p>paragraph 8</p>
+    <p>paragraph 9</p>
+    <span>Hello</span>
+</body>
+</html>

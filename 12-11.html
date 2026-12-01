@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .child {
+            background-color: yellow;
+            border: 2px solid blue;
+            height: 100px;
+            width: 100px;
+            margin-top: 100px;
+            margin-left: 100px;
+            transform:rotateX(90deg);
+          /*  transform: rotate3d(1,2,0,180deg);*/
+         /* transform:scaleZ(2)*/
+         /*transform: skew(60deg,40deg);*/
+        /*transform: translate(100px,300px);*/
+
+        }
+        .parent {
+            height: 100px;
+            width: 100px;
+            background-color: grey;
+            border: grey;
+            perspective: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="parent">
+     <div class="child">DIV 1</div>
+    </div>
+</body>
+</html>

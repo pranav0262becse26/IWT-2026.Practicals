@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <style>
+        .box {
+            width: 100px;
+            height: 100px;
+            background-color: yellow;
+            position: absolute;
+            animation: moveBox 10s infinite;
+        }
+        @keyframes moveBox {
+            0% {
+                top: 0;
+                left: 0;
+                background-color: yellow;
+            }
+            25% {
+                top: 0;
+                left: 350px;
+                background-color: red;
+                transform: rotate(45deg);
+            }
+            50% {
+                top: 250px;
+                left: 350px;
+                background-color: green;
+                transform: rotate(90deg);
+            }
+            75% {
+                top: 250px;
+                left: 0;
+                background-color: blue;
+                transform: rotate(135deg);
+            }
+            100% {
+                top: 0;
+                left: 0;
+                background-color: yellow;
+                transform: rotate(180deg);
+            }
+        }
+    </style>
+</head>
+<body>
+        <div class="box"></div>
+</body>
+</html>
