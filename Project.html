@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semester CGPA Calculator - IWT Mini Project</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    body {
+      margin: 0;
+      background-color: #f4f6f9;
+      color: #1f2937;
+      display: flex;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+    .container {
+      width: 100%;
+      max-width: 680px;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.6rem;
+      color: #111827;
+    }
+    p.subtitle {
+      margin-top: 4px;
+      color: #4b5563;
+      font-size: 0.95rem;
+    }
+    .course-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    button {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-add {
+      background-color: #e5e7eb;
+      color: #111827;
+    }
+    .btn-add:hover {
+      background-color: #d1d5db;
+    }
+    .btn-remove {
+      background-color: #fee2e2;
+      color: #991b1b;
+      padding: 8px 10px;
+    }
+    .btn-remove:hover {
+      background-color: #fecaca;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-calc {
+      background-color: #2563eb;
+      color: #ffffff;
+      font-weight: bold;
+    }
+    .btn-calc:hover {
+      background-color: #1d4ed8;
+    }
+    .btn-clear {
+      background-color: #f3f4f6;
+      color: #374151;
+      border: 1px solid #d1d5db;
+    }
+    .result-box {
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: 8px;
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      display: none;
+    }
+    .result-score {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #1e40af;
+      margin: 4px 0;
+    }
+    .error-msg {
+      color: #b91c1c;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+    @media (max-width: 560px) {
+      .course-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .course-row input[type="text"] {
+        grid-column: span 2;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Semester CGPA Calculator</h1>
+    <p class="subtitle">Enter subject credits and grade points to calculate your semester GPA/CGPA.</p>
+    <div id="coursesContainer">
+      <div class="course-row">
+        <input type="text" placeholder="Subject (e.g., IWT)" class="subject-input" />
+        <input type="number" step="0.5" min="0.5" placeholder="Credits" class="credit-input" />
+        <select class="grade-select">
+          <option value="10">O / A+ (10)</option>
+          <option value="9">A (9)</option>
+          <option value="8">B+ (8)</option>
+          <option value="7">B (7)</option>
+          <option value="6">C (6)</option>
+          <option value="5">D (5)</option>
+          <option value="0">F (0)</option>
+        </select>
+        <button type="button" class="btn-remove" onclick="removeRow(this)" title="Remove row">✕</button>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn-add" onclick="addRow()">+ Add Subject</button>
+      <button type="button" class="btn-calc" onclick="calculateCGPA()">Calculate CGPA</button>
+      <button type="button" class="btn-clear" onclick="resetForm()">Reset</button>
+    </div>
+    <div id="errorMsg" class="error-msg"></div>
+    <div id="resultBox" class="result-box">
+      <div>Calculated Semester CGPA</div>
+      <div id="cgpaValue" class="result-score">0.00</div>
+      <div id="summaryText"></div>
+    </div>
+  </div>
+  <script>
+    function createRowHTML() {
+      return `
+        <input type="text" placeholder="Subject name" class="subject-input" />
+        <input type="number" step="0.5" min="0.5" placeholder="Credits" class="credit-input" />
+        <select class="grade-select">
+          <option value="10">O / A+ (10)</option>
+          <option value="9">A (9)</option>
+          <option value="8">B+ (8)</option>
+          <option value="7">B (7)</option>
+          <option value="6">C (6)</option>
+          <option value="5">D (5)</option>
+          <option value="0">F (0)</option>
+        </select>
+        <button type="button" class="btn-remove" onclick="removeRow(this)" title="Remove row">✕</button>
+      `;
+    }
+    function addRow() {
+      const container = document.getElementById("coursesContainer");
+      const row = document.createElement("div");
+      row.className = "course-row";
+      row.innerHTML = createRowHTML();
+      container.appendChild(row);
+    }
+    function removeRow(button) {
+      const container = document.getElementById("coursesContainer");
+      if (container.children.length > 1) {
+        button.parentElement.remove();
+      } else {
+        document.getElementById("errorMsg").textContent = "At least one subject row is required.";
+      }
+    }
+    function calculateCGPA() {
+      const rows = document.querySelectorAll(".course-row");
+      const errorEl = document.getElementById("errorMsg");
+      const resultBox = document.getElementById("resultBox");
+      errorEl.textContent = "";
+      let totalCredits = 0;
+      let totalWeightedPoints = 0;
+      let validSubjects = 0;
+      for (const row of rows) {
+        const creditVal = parseFloat(row.querySelector(".credit-input").value);
+        const gradeVal = parseFloat(row.querySelector(".grade-select").value);
+        if (isNaN(creditVal) || creditVal <= 0) {
+          errorEl.textContent = "Please enter a valid positive credit value for every subject.";
+          resultBox.style.display = "none";
+          return;
+        }
+        totalCredits += creditVal;
+        totalWeightedPoints += creditVal * gradeVal;
+        validSubjects += 1;
+      }
+      const cgpa = totalWeightedPoints / totalCredits;
+      document.getElementById("cgpaValue").textContent = cgpa.toFixed(2);
+      document.getElementById("summaryText").textContent =
+        `Subjects counted: ${validSubjects} | Total Credits: ${totalCredits}`;
+      resultBox.style.display = "block";
+    }
+    function resetForm() {
+      const container = document.getElementById("coursesContainer");
+      container.innerHTML = `<div class="course-row">${createRowHTML()}</div>`;
+      document.getElementById("errorMsg").textContent = "";
+      document.getElementById("resultBox").style.display = "none";
+    }
+  </script>
+</body>
+</html>
