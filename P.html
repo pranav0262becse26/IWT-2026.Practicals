@@ -1,167 +1,186 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Portfolio</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    /* Reset & Smooth Scrolling */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Profile Dashboard</title>
+<style>
+/* ========================================================
+1. INHERITANCE DEMONSTRATION
+========================================================
+Properties like font-family and color applied to the body
+are inherited by the child elements (h1, h2, p, etc.)
+unless overridden by a more specific rule. */
 body {
-  background-color: #f8fafc;
-  color: #1e293b;
-  line-height: 1.6;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+color: #333333;
+background-color: #f4f6f9;
+margin: 0;
+padding: 20px;
+line-height: 1.6;
 }
 
-/* Navigation Bar */
-.navbar {
-  position: sticky;
-  top: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 8%;
-  background-color: #ffffff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-  z-index: 100;
+/* ========================================================
+2. ELEMENT (TYPE) SELECTOR
+========================================================
+Targets all instances of a specific HTML tag. */
+header {
+text-align: center;
+margin-bottom: 30px;
 }
 
-.logo {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #2563eb;
+h1 {
+color: #2c3e50;
+margin-bottom: 5px;
 }
 
-.nav-links {
-  list-style: none;
-  display: flex;
-  gap: 2rem;
-  align-items: center;
+/* ========================================================
+3. CLASS SELECTOR
+========================================================
+Targets elements with a specific class attribute. Reusable. */
+.profile-card {
+background-color: #ffffff;
+max-width: 600px;
+margin: 0 auto;
+padding: 30px;
+border-radius: 12px;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
-.nav-links a {
-  text-decoration: none;
-  color: #334155;
-  font-weight: 500;
-  transition: color 0.3s ease;
+.badge {
+display: inline-block;
+padding: 4px 12px;
+border-radius: 20px;
+font-size: 0.85rem;
+font-weight: bold;
+text-transform: uppercase;
 }
 
-.nav-links a:hover {
-  color: #2563eb;
+/* ========================================================
+4. ID SELECTOR
+========================================================
+Targets a single unique element with a specific ID. */
+#student-avatar {
+width: 100px;
+height: 100px;
+background-color: #3498db;
+color: white;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 2.5rem;
+font-weight: bold;
+margin: 0 auto 20px auto;
 }
 
-.btn-nav {
-  background-color: #2563eb;
-  color: #ffffff !important;
-  padding: 0.5rem 1.2rem;
-  border-radius: 6px;
+/* ========================================================
+5. ATTRIBUTE SELECTOR
+========================================================
+Targets elements based on the presence or value of an attribute. */
+[data-status="active"] {
+background-color: #2ecc71;
+color: white;
 }
 
-/* Hero Section */
-.hero {
-  min-height: 85vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 2rem 8%;
+[data-status="probation"] {
+background-color: #e74c3c;
+color: white;
 }
 
-.hero h1 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
+/* ========================================================
+6. COMBINED SELECTORS
+======================================================== */
+
+/* Descendant Selector (space): Targets any .meta-label inside .info-group */
+.info-group .meta-label {
+font-weight: bold;
+color: #7f8c8d;
 }
 
-.hero h1 span {
-  color: #2563eb;
+/* Child Selector (>): Targets only direct p children of .bio-section */
+.bio-section > p {
+font-style: italic;
+color: #555555;
 }
 
-.hero p {
-  font-size: 1.2rem;
-  color: #64748b;
-  max-width: 600px;
-  margin: 0 auto 2rem;
+/* ========================================================
+7. SPECIFICITY DEMONSTRATION
+========================================================
+The browser resolves conflicting styles using a scoring system:
+Element selector = 0,0,1
+Class selector = 0,1,0
+Combined (Class + Element) = 0,1,1
+ID selector = 1,0,0
+
+Below, three rules target the GPA text. The highest specificity wins. */
+
+/* Rule A: Element Selector (Specificity: 0,0,1) - Weakest */
+span {
+color: gray;
 }
 
-.hero-buttons {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
+/* Rule B: Combined Class & Element Selector (Specificity: 0,1,1) - Medium */
+.info-group span {
+color: #d35400; /* Orange */
 }
 
-.btn {
-  text-decoration: none;
-  padding: 0.8rem 1.6rem;
-  border-radius: 6px;
-  font-weight: 600;
-  transition: transform 0.2s ease;
+/* Rule C: ID Selector (Specificity: 1,0,0) - Strongest (Wins!) */
+#highlight-gpa {
+color: #27ae60; /* Vibrant Green */
+font-weight: bold;
+font-size: 1.2rem;
 }
-
-.btn:hover {
-  transform: translateY(-2px);
-}
-
-.primary {
-  background-color: #2563eb;
-  color: #ffffff;
-}
-
-.secondary {
-  border: 2px solid #2563eb;
-  color: #2563eb;
-}
-
-/* General Section Styling */
-.section {
-  padding: 5rem 8%;
-  text-align: center;
-}
-
-  </style>
+</style>
 </head>
 <body>
 
-  <!-- Navigation Bar -->
-  <header class="navbar">
-    <div class="logo">Pranav &reg;</div>
-    <nav>
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact" class="btn-nav">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+<header>
+<h1>Student Profile Portal</h1>
+<p>Demonstrating CSS Selectors, Specificity, and Inheritance</p>
+</header>
 
-  <!-- Hero Section -->
-  <section id="home" class="hero">
-    <div class="hero-content">
-      <h1>Hi, I'm <span>Pranav</span></h1>
-      <p>Frontend Developer & Designer building clean, responsive websites with HTML & CSS.</p>
-      <div class="hero-buttons">
-        <a href="#projects" class="btn primary">View My Work</a>
-        <a href="#about" class="btn secondary">About Me</a>
-      </div>
-    </div>
-  </section>
+<!-- Class Selector applied here (.profile-card) -->
+<div class="profile-card">
 
-  <!-- Placeholder for Next Sections -->
-  <section id="about" class="section">
-    <h2>About Me</h2>
-    <p>I'm Pursuing Btech Cse from Chitkara University and currently in first semester.I'm curious to explore new things and design webpage by html and css.</p>
-  </section>
+<!-- ID Selector applied here (#student-avatar) -->
+<div id="student-avatar">P</div>
+
+<div style="text-align: center; margin-bottom: 20px;">
+<h2>Pranav</h2>
+<!-- Attribute Selector applied here ([data-status="active"]) -->
+<span class="badge" data-status="active">Active Student</span>
+</div>
+
+<hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+<!-- Child Selector Demonstration Container -->
+<div class="bio-section">
+<h3>Academic Bio</h3>
+<p>Pranav is a Senior Computer Science major focusing on data structures and web architecture.</p>
+<div>
+<p>This paragraph is wrapped in an extra div, so the child selector (.bio-section > p) will ignore it.</p>
+</div>
+</div>
+
+<!-- Descendant & Specificity Demonstration Container -->
+<div class="info-group">
+<h3>Academic Metrics</h3>
+<p>
+<!-- Descendant selector targets .meta-label -->
+<span class="meta-label">Major:</span> Computer Science
+</p>
+<p>
+<span class="meta-label">Current GPA:</span>
+<!-- This span is targeted by Rule A, Rule B, and Rule C.
+Rule C (#highlight-gpa) wins due to ID specificity. -->
+<span id="highlight-gpa">9.56</span>
+</p>
+</div>
+
+</div>
 
 </body>
 </html>
+
+
